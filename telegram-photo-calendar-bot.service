@@ -1,0 +1,16 @@
+[Unit]
+Description=Telegram Photo Calendar Bot (long-poll)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change WorkingDirectory to the actual path where you cloned this repo
+WorkingDirectory=/path/to/telegram-photo-calendar-bot
+Environment=PATH=/home/YOUR_USER/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /path/to/telegram-photo-calendar-bot/bot.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

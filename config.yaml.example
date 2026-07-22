@@ -1,0 +1,36 @@
+telegram:
+  # Put your bot token in secrets.yaml (gitignored), not here.
+  # token_file points to that file — adjust the path to match your setup.
+  token_file: /path/to/secrets.yaml   # OR inline: token: "123456789:ABC..."
+  group_chat_id: 0        # fill via setup_capture_chatid.py (run after adding bot to group)
+  bot_id: 0               # filled automatically by setup_capture_chatid.py
+  bot_username: ""        # filled automatically by setup_capture_chatid.py
+  dry_run: true           # set to false once you've verified it works
+trigger:
+  mode: command           # "command" | "mention_or_reply" | "all"
+  command_prefix: /cal    # only used when mode=command
+nlu:
+  model: claude-haiku-4-5-20251001   # text intent parsing (cheap, fast)
+  timeout: 60
+  edit_timeout: 180
+  # Image (handwritten schedule) parsing.
+  # Accuracy-first: strong vision model reads the photo directly.
+  # RapidOCR text is supplied as a supporting hint.
+  image_use_vision: true
+  image_model: claude-opus-4-8
+  image_timeout: 600
+  image_passes: 3   # read the photo N times in parallel, vote, flag disagreements with ❓
+  # Recurring names/places/courses in YOUR family's schedule.
+  # Add terms that appear repeatedly in your handwritten calendar photos.
+  # These help the model recognize handwriting that is close to a known term.
+  known_terms: []  # e.g. [Alice, Bob, 安親班, 才藝課]
+behavior:
+  off_topic_mode: decline   # "decline" (send one polite refusal) or "silent"
+  decline_text: 我只負責家庭行事曆喔 🗓️ 例如：「下週三晚上七點全家聚餐」或「這週有什麼安排」。
+reminders:
+  default_remind_min: 1440   # how long before an event to remind (minutes); 1440 = 1 day
+  check_seconds: 60          # how often the bot scans for due reminders
+  daily_digest: true         # nightly push of tomorrow's schedule
+  daily_digest_hour: 21      # at/after this hour (24h), send the digest once per day
+
+debug: false   # true = verbose logs + keep downloaded photos in data/debug/

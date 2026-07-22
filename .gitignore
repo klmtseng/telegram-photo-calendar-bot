@@ -1,0 +1,17 @@
+# secrets — bot token, never commit
+secrets.yaml
+
+# runtime + personal data: calendar contents, downloaded photos, offsets
+data/
+media/
+
+# logs & scratch
+logs.txt
+diag.txt
+diag_capture.py
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+data/tmp/
